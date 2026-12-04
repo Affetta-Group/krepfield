@@ -1,0 +1,81 @@
+Options -Indexes 
+ErrorDocument 404 /404.php
+
+<IfModule mod_php.c>
+  php_flag session.use_trans_sid off
+</IfModule>
+
+<IfModule mod_php7.c>
+  php_flag session.use_trans_sid off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # redirect no / to /
+    # слеши в конце
+    # с ними больше проблем - (если есть страницы по типу /catalog/compare.php то их нужно добавить в исключение
+    # командой "RewriteCond %{REQUEST_URI} !^/catalog/compare.php$" после "RewriteCond %{REQUEST_URI} !(.*)/$"
+    # чтобы не добавлял слеш к "/catalog/compare.php/", а то 404)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-l
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.*/[^/\.]+)$
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+    # redirect /index.php to /
+    RewriteCond %{REQUEST_URI} ^(.*)/index\.php$
+    RewriteRule ^(.*)index\.php$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # redirect /index.php/ to /
+    RewriteCond %{REQUEST_URI} ^(.*)/index\.php/$
+    RewriteRule ^(.*)index\.php/$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # redirect multi-slash to /
+    RewriteCond %{HTTP_HOST} ^www\.(.*) [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+    RewriteCond %{THE_REQUEST} //
+    RewriteRule .* /$0 [R=301,L]
+    # redirect index.html to /
+    RewriteRule ^index.html$ / [NC,R,L]
+    RewriteRule ^(.*)/index\.html$ /$1/ [QSA,R=301,L]
+
+    # www
+    RewriteCond %{HTTP_HOST} ^www\.(.*)$
+    RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+    # redirect http to https
+    RewriteCond %{SERVER_PORT} !^443$
+    RewriteRule .* https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+
+    # Редиректы основного сайта
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-l
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !/bitrix/urlrewrite.php$
+    RewriteRule ^(.*)$ /bitrix/urlrewrite.php [L]
+    RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
+
+    # bill redirect for admin
+    RewriteCond %{QUERY_STRING} PAYMENT_ID=[0-9]+&ORDER_ID=([0-9]+)
+    RewriteRule ^bitrix/admin/sale_payment_doc_preview\.php$ https://krepfield.ru/personal/order/?ORDER_ID=%1&TO_PDF=true [L,R=301]
+
+    RewriteCond %{QUERY_STRING} ^ORDER_ID=(\d+)&TO_PDF=true$
+    RewriteRule ^personal/order/$ /personal/order/bill%1.pdf? [R=301,L]
+</IfModule>
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.php index.html
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive on
+  ExpiresByType image/jpeg "access plus 3 day"
+  ExpiresByType image/gif "access plus 3 day"
+  ExpiresByType image/png "access plus 3 day"
+  ExpiresByType text/css "access plus 3 day"
+  ExpiresByType application/javascript "access plus 3 day"  
+</IfModule>

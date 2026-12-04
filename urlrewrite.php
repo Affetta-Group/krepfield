@@ -16,6 +16,14 @@ $arUrlRewrite=array (
     'PATH' => '/bitrix/services/ymarket/index.php',
     'SORT' => 100,
   ),
+  10 => 
+  array (
+    'CONDITION' => '#^/yastore.checkout/#',
+    'RULE' => '',
+    'ID' => 'yastore:checkout',
+    'PATH' => '/yastore.checkout/index.php',
+    'SORT' => 100,
+  ),
   4 => 
   array (
     'CONDITION' => '#^/knowledge-base/#',

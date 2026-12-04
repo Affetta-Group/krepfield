@@ -1542,7 +1542,19 @@ input::placeholder {
     background: #C78F78;
 }
 .catalog-min__info.bg4{
-    background: #e5c145;
+    background: #f7bb27;
+}
+.catalog-min__info.bg5{
+    background: #000000;
+   
+}
+.catalog-min__info.bg5 .catalog-min__info-top-title,.catalog-min__info.bg5 .catalog-min__info-top-nb{
+    color: #fff;
+    
+    border-right: 4px solid #fff;
+}
+.catalog-min__info.bg5 .catalog-min__info-top-title{
+    border-bottom: 4px solid #fff;
 }
 
 .catalog-min__info-img {
@@ -1571,7 +1583,7 @@ input::placeholder {
     align-items: center;
     padding: 5px 28px;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 26px;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -1604,7 +1616,7 @@ input::placeholder {
 
 .catalog-min__info-top-icon {
     height: 100%;
-    width: 70px;
+    width: 65px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -1621,7 +1633,7 @@ input::placeholder {
 }
 
 .catalog-min__info-top-icon img {
-    max-height: 80px;
+    max-height: 140px;
 }
 
 .catalog-min__cats {
