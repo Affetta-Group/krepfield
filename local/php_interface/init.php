@@ -74,11 +74,16 @@ AddEventHandler("catalog", "OnBeforeProductUpdate", "OnBeforeProductUpdateWeight
 
 class MyClass
 {
-    function OnAfterUserAdd(&$arFields)
+    public static function OnAfterUserAdd(&$arFields)
     {
+        $userId = (int)($arFields["ID"] ?? 0);
+        $phone = $arFields["PERSONAL_PHONE"] ?? '';
+        if ($userId <= 0 || trim($phone) === '') {
+            return;
+        }
+
         $user = new CUser;
-        $fields["PHONE_NUMBER"] = $arFields["PERSONAL_PHONE"];
-        $user->Update($arFields["ID"], $fields);
+        $user->Update($userId, ["PHONE_NUMBER" => $phone]);
     }
 }
 
