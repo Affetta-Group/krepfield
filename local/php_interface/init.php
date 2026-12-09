@@ -28,6 +28,22 @@ function IexSendTelegramError($message)
 
 use Bitrix\Main\EventManager;
 
+EventManager::getInstance()->addEventHandler('iblock', 'OnTemplateGetFunctionClass', static function (Main\Event $event) {
+    switch ($event->getParameter(0)) {
+        case 'krepfieldmeasure':
+            require_once __DIR__ . '/lib/YandexFeedMeasure.php';
+
+            return new Main\EventResult(Main\EventResult::SUCCESS, \Krepfield\YandexFeed\Measure::class);
+        case 'krepfieldfeedfield':
+            require_once __DIR__ . '/lib/YandexFeedMeasure.php';
+            require_once __DIR__ . '/lib/YandexFeedProductField.php';
+
+            return new Main\EventResult(Main\EventResult::SUCCESS, \Krepfield\YandexFeed\ProductField::class);
+    }
+
+    return null;
+});
+
 $PHONE = Ion\Settings::getSpaceField("UF_PHONE", "MAIN");
 $PHONE_MSK = Ion\Settings::getSpaceField("UF_PHONE_MSK", "MAIN");
 $EMAIL = Ion\Settings::getSpaceField("UF_EMAIL", "MAIN");

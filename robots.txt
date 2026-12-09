@@ -36,6 +36,7 @@ Disallow: /catalog/produktsiya/
 Allow: */?PAGEN*
 Allow: */upload/
 Allow: /bitrix/catalog_export/export_zPE5.xml
+Allow: /bitrix/catalog_export/krepfield_feed_diagnostic_20261208.xml$
 Allow: /bitrix/*.js
 Allow: /bitrix/*.css
 Allow: /local/*.js
