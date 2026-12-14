@@ -400,6 +400,14 @@
 
 		editTotal: function()
 		{
+			// YCP повторно умножает сумму строки на количество. Передаём итог Битрикса до отрисовки кнопки.
+			var total = this.result.TOTAL_RENDER_DATA;
+			if (window.YAKIT_BASKET_BUTTON_ENABLED === 'Y' && total && window.YAKIT_MERCHANT_ID)
+			{
+				var amount = Number(total.PRICE_NEW !== undefined ? total.PRICE_NEW : total.PRICE);
+				window.YAKIT_TOTAL_AMOUNT = amount > 0 && isFinite(amount) ? amount.toFixed(2) : '';
+			}
+
 			this.fillTotalBlocks();
 			this.showItemsCount();
 			this.showWarningItemsCount();

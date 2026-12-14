@@ -207,6 +207,12 @@ include_once "events.php";
 require_once __DIR__ . "/lib/BoxberryExport.php";
 \Krepfield\BoxberryExport::register();
 
+require_once __DIR__ . "/lib/YcpLocation.php";
+\Krepfield\YcpLocation::register();
+
+require_once __DIR__ . "/lib/YcpServiceQuantity.php";
+\Krepfield\YcpServiceQuantity::register();
+
 //обновление счета
 EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', function ($event) {
     $order = $event->getParameter('ENTITY');
@@ -293,7 +299,7 @@ function OnSaleBasketItemSavedHandler(\Bitrix\Main\Event $event)
             "CURRENCY" => \Bitrix\Currency\CurrencyManager::getBaseCurrency(),
             "LID" => 's1',
             "SORT" => 1,
-            'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProvider',
+            'PRODUCT_PROVIDER_CLASS' => '\\' . \Bitrix\Catalog\Product\CatalogProvider::class,
         ]);
     }
 

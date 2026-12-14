@@ -77,6 +77,11 @@ use Bitrix\Main\Localization\Loc;
                     <a class="button button-black" data-entity="basket-checkout-button" href="javascript:void(0);">оформить
                         заказ</a>
                 </div>
+<?php if (isset($GLOBALS['USER']) && $GLOBALS['USER']->IsAuthorized() && $GLOBALS['USER']->IsAdmin()): ?>
+                <div class="basket-checkout-section-inner" data-kf-ycp-admin style="display:grid;gap:8px;margin-bottom:20px">
+                    <small>Яндекс · Только для администратора</small>
+                </div>
+<?php endif; ?>
                 <div class="cart-order__total-ct-print">
                     <a class="cart-order__print" href="javascript:void(0)" id="btnPrint">
                         <svg>
